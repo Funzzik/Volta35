@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ВОЛЬТА — энергия, которой управляют</title>
-  <meta name="description" content="ВОЛЬТА — проектирование, строительство и обслуживание энергообъектов: солнечная генерация, подстанции 35–330 кВ, промышленные накопители, круглосуточный мониторинг.">
+  <meta name="description"
+    content="ВОЛЬТА — проектирование, строительство и обслуживание энергообъектов: солнечная генерация, подстанции 35–330 кВ, промышленные накопители, круглосуточный мониторинг.">
   <meta name="theme-color" content="#0C1512">
   <meta property="og:title" content="ВОЛЬТА — энергия, которой управляют">
-  <meta property="og:description" content="Проектируем, строим и обслуживаем энергообъекты — от солнечных парков до городских подстанций.">
+  <meta property="og:description"
+    content="Проектируем, строим и обслуживаем энергообъекты — от солнечных парков до городских подстанций.">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="./images/logo/favicon.PNG" type="image/png">
@@ -25,7 +28,7 @@
     "description": "Энергетическая компания полного цикла: солнечная генерация, подстанции, накопители, сервис.",
     "foundingDate": "2009",
     "areaServed": "RU",
-    "url": "https://volta35.ru",
+    "url": "https://funzzik.github.io/Volta35/",
     "email": "hello@volta35.ru",
     "address": {
       "@type": "PostalAddress",
@@ -42,496 +45,550 @@
   }
   </script>
 </head>
+
 <body id="top">
 
-<header class="site-header" id="siteHeader">
-  <div class="wrap site-header__inner">
-    <a href="#top" class="logo" id="logo" aria-label="ВОЛЬТА — на главную">
-      <img class="logo__mark" src="images/logo/bolt.PNG" alt="" width="45" height="45">
-      <span>ВОЛЬТА</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Основная навигация">
-      <a href="#services">Услуги</a>
-      <a href="#calculator">Калькулятор</a>
-      <a href="#process">Процесс</a>
-      <a href="#projects">Проекты</a>
-      <a href="#news">Новости</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a href="#contacts" class="btn btn--header">Связаться</a>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div>
-        <p class="hero__kicker" data-bind="hero.kicker">Энергетическая компания · с 2009 года</p>
-        <h1 class="hero__title" data-bind="hero.title" data-html>Энергия, которой <span class="hl">управляют</span></h1>
-        <p class="hero__text" data-bind="hero.text">Проектируем, строим и обслуживаем энергообъекты — от солнечных парков до городских подстанций. Круглосуточно, без сбоев и лишнего шума.</p>
-        <div class="hero__actions">
-          <a href="#calculator" class="btn btn--lime" data-bind="hero.primary">Рассчитать проект</a>
-          <a href="#services" class="btn btn--ghost" data-bind="hero.secondary">Наши услуги</a>
-        </div>
-      </div>
-      <div class="hero__media">
-        <div class="media" data-label="Фото энергообъекта">
-          <img id="heroImg" src="./images/hero/hero.PNG" alt="Энергообъект компании ВОЛЬТА" width="1200" height="1020" fetchpriority="high" data-media>
-        </div>
-        <div class="hero__badge">
-          <i aria-hidden="true"></i>
-          <b data-bind="hero.badgeValue">99,98 %</b>
-          <span data-bind="hero.badgeText">бесперебойной подачи</span>
-        </div>
-      </div>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap site-header__inner">
+      <a href="#top" class="logo" id="logo" aria-label="ВОЛЬТА — на главную">
+        <img class="logo__mark" src="images/logo/bolt.PNG" alt="" width="45" height="45">
+        <span>ВОЛЬТА</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Процесс</a>
+        <a href="#projects">Проекты</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#contacts" class="btn btn--header">Связаться</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <section class="stats" aria-label="Показатели компании">
-    <div class="wrap stats__grid" id="statsGrid"></div>
-  </section>
+  <main>
 
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="section__head reveal">
+    <section class="hero">
+      <div class="wrap hero__grid">
         <div>
-          <p class="eyebrow">Направления</p>
-          <h2 class="section__title">От расчёта нагрузки до кнопки «в сеть»</h2>
-        </div>
-        <p class="section__note">Четыре направления, которые закрывают весь жизненный цикл энергообъекта — без подрядчиков-посредников.</p>
-      </div>
-      <div class="services" id="servicesGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush" id="process">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <p class="eyebrow">Как мы работаем</p>
-          <h2 class="section__title">Четыре шага до первой генерации</h2>
-        </div>
-      </div>
-      <div class="process" id="processGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush" id="calculator">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <p class="eyebrow">Калькулятор</p>
-          <h2 class="section__title">Прикинем мощность и окупаемость</h2>
-        </div>
-        <p class="section__note">Оценка по средним показателям. Точный расчёт — после выезда инженера.</p>
-      </div>
-      <div class="calc reveal">
-        <div class="calc__form">
-          <div class="field">
-            <label for="calcArea">Площадь под панели, м²</label>
-            <input type="number" id="calcArea" min="0" max="20000" step="10" value="500" inputmode="numeric">
-            <span class="field-presets" id="calcPresets">
-              <button type="button" data-area="100">100</button>
-              <button type="button" data-area="500">500</button>
-              <button type="button" data-area="1000">1 000</button>
-              <button type="button" data-area="5000">5 000</button>
-              <button type="button" data-area="20000">20 000</button>
-            </span>
+          <p class="hero__kicker" data-bind="hero.kicker">Энергетическая компания · с 2009 года</p>
+          <h1 class="hero__title" data-bind="hero.title" data-html>Энергия, которой <span class="hl">управляют</span>
+          </h1>
+          <p class="hero__text" data-bind="hero.text">Проектируем, строим и обслуживаем энергообъекты — от солнечных
+            парков до городских подстанций. Круглосуточно, без сбоев и лишнего шума.</p>
+          <div class="hero__actions">
+            <a href="#calculator" class="btn btn--lime" data-bind="hero.primary">Рассчитать проект</a>
+            <a href="#services" class="btn btn--ghost" data-bind="hero.secondary">Наши услуги</a>
           </div>
-          <label class="field">
-            <span>Регион</span>
-            <select id="calcRegion"></select>
-          </label>
-          <label class="field">
-            <span>Тип объекта</span>
-            <select id="calcType"></select>
-          </label>
-          <label class="field">
-            <span>Накопитель (запас энергии)</span>
-            <select id="calcBattery"></select>
-          </label>
-          <p class="calc__hint">Считаем по средней инсоляции региона и тарифу для вашей категории. Площадь — свободная кровля или участок без затенения. Максимум — 20 000 м².</p>
         </div>
-        <div class="calc__result">
-          <div class="calc__result-head">Предварительный расчёт</div>
-          <div class="calc__row"><span>Мощность станции</span><b id="calcPower">—</b></div>
-          <div class="calc__row"><span>Годовая выработка</span><b id="calcGen">—</b></div>
-          <div class="calc__row"><span>Стоимость под ключ</span><b id="calcCost">—</b></div>
-          <div class="calc__row"><span>Экономия в год</span><b id="calcSave">—</b></div>
-          <div class="calc__row"><span>Снижение CO₂ в год</span><b id="calcCo2">—</b></div>
-          <div class="calc__row calc__row--accent"><span>Окупаемость</span><b id="calcPayback">—</b></div>
-          <div class="calc__chart">
-            <div class="calc__chart-label" id="calcChartLabel">Кумулятивный денежный поток, 15 лет</div>
-            <canvas id="calcChart" height="150" aria-label="График накопленного денежного потока"></canvas>
-            <p class="calc__chart-note" id="calcChartNote"></p>
+        <div class="hero__media">
+          <div class="media" data-label="Фото энергообъекта">
+            <img id="heroImg" src="./images/hero/hero.PNG" alt="Энергообъект компании ВОЛЬТА" width="1200" height="1020"
+              fetchpriority="high" data-media>
+          </div>
+          <div class="hero__badge">
+            <i aria-hidden="true"></i>
+            <b data-bind="hero.badgeValue">99,98 %</b>
+            <span data-bind="hero.badgeText">бесперебойной подачи</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--flush" id="about">
-    <div class="wrap">
-      <div class="why reveal">
-        <div class="why__grid">
+    <section class="stats" aria-label="Показатели компании">
+      <div class="wrap stats__grid" id="statsGrid"></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section__head reveal">
           <div>
-            <p class="eyebrow eyebrow--light">Почему ВОЛЬТА</p>
-            <h2>Инженерия,<br>а не обещания</h2>
-            <p class="why__lead">С 2009 года мы построили 148 объектов в 17 регионах. Ни один не ушёл на гарантийное обслуживание к конкурентам.</p>
-            <figure class="why__quote">
-              <blockquote>«Мы не продаём оборудование. Мы отвечаем за киловатт-часы, которые вы получаете следующие двадцать пять лет».</blockquote>
-              <figcaption class="why__sign">
-                <img class="why__avatar why__avatar--photo" src="images/people/mikhail.jpg" alt="Михаил Ковалёв" width="38" height="38" loading="lazy">
-                <span><b>Михаил Ковалёв</b><span>основатель, главный инженер</span></span>
-              </figcaption>
-            </figure>
+            <p class="eyebrow">Направления</p>
+            <h2 class="section__title">От расчёта нагрузки до кнопки «в сеть»</h2>
           </div>
-          <div class="why__list" id="whyList"></div>
+          <p class="section__note">Четыре направления, которые закрывают весь жизненный цикл энергообъекта — без
+            подрядчиков-посредников.</p>
         </div>
+        <div class="services" id="servicesGrid"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--flush" id="projects">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <p class="eyebrow">Портфолио</p>
-          <h2 class="section__title">Объекты, которые уже работают</h2>
-        </div>
-        <p class="section__note">Нажмите на карточку, чтобы посмотреть детали объекта.</p>
-      </div>
-      <div class="projects" id="projectsGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush" id="news">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <p class="eyebrow">Новости</p>
-          <h2 class="section__title">Что происходит сейчас</h2>
-        </div>
-      </div>
-      <div class="news" id="newsGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div>
-          <p class="eyebrow">Отзывы</p>
-          <h2 class="section__title">Что говорят заказчики</h2>
-        </div>
-      </div>
-      <div class="testimonials" id="testimonialsGrid"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush">
-    <div class="wrap">
-      <div class="section__head section__head--center reveal">
-        <div>
-          <p class="eyebrow">Вопросы</p>
-          <h2 class="section__title">Что обычно спрашивают</h2>
-        </div>
-      </div>
-      <div class="faq" id="faqList"></div>
-    </div>
-  </section>
-
-  <section class="section section--flush">
-    <div class="wrap">
-      <div class="cta-banner reveal">
-        <div>
-          <h2 class="cta-banner__title">Готовы обсудить ваш проект?</h2>
-          <p class="cta-banner__text">Выезд инженера и предварительный расчёт — бесплатно. Оставьте заявку, и мы свяжемся в течение одного рабочего дня.</p>
-        </div>
-        <div class="cta-banner__actions">
-          <a href="#contacts" class="btn btn--lime btn--xl">Оставить заявку</a>
-          <a href="#calculator" class="btn btn--ghost-light btn--sm">Или посчитать самому</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--flush" id="contacts">
-    <div class="wrap contacts reveal">
-      <div>
-        <p class="eyebrow">Контакты</p>
-        <h2 class="section__title section__title--narrow">Начнём с расчёта</h2>
-        <div class="contact-list">
-          <div class="contact-row"><span>Телефон</span><a id="contactPhone" href="tel:+78172504590" data-bind="contacts.phone" data-copy>+7 8172 50-45-90</a></div>
-          <div class="contact-row"><span>Почта</span><a id="contactEmail" href="mailto:hello@volta35.ru" data-bind="contacts.email" data-copy>hello@volta35.ru</a></div>
-          <div class="contact-row"><span>Сайт</span><a id="contactSite" href="https://funzzik.github.io/Volta35/" data-bind="contacts.site" target="_blank" rel="noopener">volta35.ru</a></div>
-          <div class="contact-row"><span>Офис</span><strong data-bind="contacts.address">Вологда, ул. Мира, 34, офис 12</strong></div>
-          <div class="contact-row"><span>Режим работы</span><strong data-bind="contacts.hours">Пн–Пт, 9:00–19:00 · диспетчерская 24/7</strong></div>
-        </div>
-      </div>
-      <form class="form" id="leadForm" novalidate>
-        <h3>Заявка на расчёт</h3>
-        <label class="field">
-          <span>Как к вам обращаться</span>
-          <input type="text" name="name" placeholder="Имя и компания" autocomplete="name" required>
-        </label>
-        <label class="field">
-          <span>Телефон</span>
-          <div class="field-contact">
-            <select name="country" id="leadCountry" aria-label="Страна для телефона">
-              <option value="RU" data-max="11" data-name="Россия" data-placeholder="+7 (900) 000-00-00" selected>Россия +7</option>
-              <option value="BY" data-max="12" data-name="Беларусь" data-placeholder="+375 (29) 000-00-00">Беларусь +375</option>
-              <option value="KZ" data-max="11" data-name="Казахстан" data-placeholder="+7 (700) 000-00-00">Казахстан +7</option>
-              <option value="AM" data-max="11" data-name="Армения" data-placeholder="+374 (XX) 000-000">Армения +374</option>
-              <option value="KG" data-max="12" data-name="Кыргызстан" data-placeholder="+996 (XXX) 000-000">Кыргызстан +996</option>
-              <option value="UZ" data-max="12" data-name="Узбекистан" data-placeholder="+998 (XX) 000-00-00">Узбекистан +998</option>
-            </select>
-            <input type="text" name="contact" id="leadContact" placeholder="+7 (900) 000-00-00" autocomplete="tel" maxlength="40" required>
+    <section class="section section--flush" id="process">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Как мы работаем</p>
+            <h2 class="section__title">Четыре шага до первой генерации</h2>
           </div>
-        </label>
-        <label class="field">
-          <span>Задача</span>
-          <textarea name="message" placeholder="Например: СЭС 5 МВт для завода в Тульской области"></textarea>
-        </label>
-        <label class="consent" id="leadConsentField">
-          <input type="checkbox" name="consent" required>
-          <span class="consent__text">Я согласен с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и <a href="privacy.html#data" target="_blank" rel="noopener">обработкой персональных данных</a>.</span>
-        </label>
-        <button type="submit" class="btn btn--lime">Отправить заявку</button>
-        <p class="form__note">Ответим в течение одного рабочего дня. Без рассылок.</p>
-      </form>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div>
-        <div class="footer__brand">
-          <img class="logo__mark logo__mark--footer" src="./images/logo/bolt.PNG" alt="" width="34" height="34">
-          <strong>ВОЛЬТА</strong>
         </div>
-        <p class="footer__about">Энергетическая компания полного цикла. Генерация, сети, накопители, сервис.</p>
+        <div class="process" id="processGrid"></div>
       </div>
-      <div>
-        <h4>Компания</h4>
-        <ul>
-          <li><a href="#about">О нас</a></li>
-          <li><a href="#process">Процесс</a></li>
-          <li><a href="#projects">Проекты</a></li>
-          <li><a href="#news">Новости</a></li>
-          <li><a href="#contacts">Контакты</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Услуги</h4>
-        <ul>
-          <li><a href="#services">Солнечная генерация</a></li>
-          <li><a href="#services">Подстанции и сети</a></li>
-          <li><a href="#services">Накопители энергии</a></li>
-          <li><a href="#services">Сервис и мониторинг</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Связь</h4>
-        <ul>
-          <li><a id="footerPhone" href="tel:+78172504590" data-bind="contacts.phone" data-copy>+7 8172 50-45-90</a></li>
-          <li><a id="footerEmail" href="mailto:hello@volta35.ru" data-bind="contacts.email" data-copy>hello@volta35.ru</a></li>
-          <li><a id="footerSite" href="https://volta35.ru" data-bind="contacts.site" target="_blank" rel="noopener">volta35.ru</a></li>
-          <li data-bind="contacts.address">Вологда, ул. Мира, 34, офис 12</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2026 ВОЛЬТА. Все права защищены.</span>
-      <span><a href="privacy.html">Политика конфиденциальности</a> · Вологда · Екатеринбург · Новосибирск</span>
-    </div>
-  </div>
-</footer>
+    </section>
 
-<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
-
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-  <div class="modal__box">
-    <button class="modal__close" id="projectClose" aria-label="Закрыть">×</button>
-    <div class="modal__media"><img id="projectImage" src="" alt=""></div>
-    <div class="modal__body">
-      <span class="project__power" id="projectPower"></span>
-      <h2 id="projectModalTitle"></h2>
-      <p class="modal__place" id="projectPlace"></p>
-      <p class="modal__text" id="projectText"></p>
-      <a href="#contacts" class="btn btn--lime" id="projectCta">Обсудить похожий проект</a>
-    </div>
-  </div>
-</div>
-
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <form class="gate__box" id="gateForm">
-    <h3 id="gateTitle">Служебный доступ</h3>
-    <p>Введите пароль администратора</p>
-    <label class="field">
-      <input type="password" id="gatePass" autocomplete="off" placeholder="••••••••" required>
-    </label>
-    <div class="gate__error" id="gateError" role="alert"></div>
-    <div class="gate__actions">
-      <button type="button" class="btn btn--ghost btn--sm" id="gateCancel">Отмена</button>
-      <button type="submit" class="btn btn--sm">Войти</button>
-    </div>
-  </form>
-</div>
-
-<div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <div class="admin__window">
-    <aside class="admin__side">
-      <div class="admin__brand">ВОЛЬТА<small>АДМИН-ПАНЕЛЬ</small></div>
-      <button class="admin__tab is-active" data-panel="panel-home">Главная</button>
-      <button class="admin__tab" data-panel="panel-stats">Показатели</button>
-      <button class="admin__tab" data-panel="panel-services">Услуги</button>
-      <button class="admin__tab" data-panel="panel-process">Процесс</button>
-      <button class="admin__tab" data-panel="panel-projects">Проекты</button>
-      <button class="admin__tab" data-panel="panel-news">Новости</button>
-      <button class="admin__tab" data-panel="panel-testimonials">Отзывы</button>
-      <button class="admin__tab" data-panel="panel-faq">FAQ</button>
-      <button class="admin__tab" data-panel="panel-calc">Калькулятор</button>
-      <button class="admin__tab" data-panel="panel-leads">Заявки <span class="admin__badge" id="leadsBadge"></span></button>
-      <button class="admin__tab" data-panel="panel-contacts">Контакты</button>
-      <button class="admin__tab" data-panel="panel-settings">Настройки</button>
-    </aside>
-    <div class="admin__main">
-      <div class="admin__top">
-        <span class="admin__title" id="adminTitle">Главная</span>
-        <span class="admin__saved" id="adminSaved"></span>
-        <button class="btn btn--lime btn--sm" id="saveBtn">Сохранить</button>
-        <button class="btn btn--ghost btn--sm" id="closeBtn">Закрыть</button>
-      </div>
-      <div class="admin__body">
-
-        <div class="admin__panel is-active" id="panel-home">
-          <h4>Первый экран</h4>
-          <div class="admin-grid">
-            <label class="field"><span>Надзаголовок</span><input data-model="hero.kicker"></label>
-            <label class="field"><span>Заголовок (можно HTML)</span><input data-model="hero.title"></label>
-            <label class="field field--wide"><span>Описание</span><textarea data-model="hero.text" rows="3"></textarea></label>
-            <label class="field"><span>Кнопка №1</span><input data-model="hero.primary"></label>
-            <label class="field"><span>Кнопка №2</span><input data-model="hero.secondary"></label>
-            <div class="field field--wide">
-              <span>Изображение</span>
-              <div class="field-image">
-                <input data-model="hero.image" data-image placeholder="images/hero/hero.PNG">
-                <img class="field-image__preview" alt="" aria-hidden="true">
-                <button type="button" class="field-image__upload" data-upload>Загрузить</button>
-              </div>
+    <section class="section section--flush" id="calculator">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Калькулятор</p>
+            <h2 class="section__title">Прикинем мощность и окупаемость</h2>
+          </div>
+          <p class="section__note">Оценка по средним показателям. Точный расчёт — после выезда инженера.</p>
+        </div>
+        <div class="calc reveal">
+          <div class="calc__form">
+            <div class="field">
+              <label for="calcArea">Площадь под панели, м²</label>
+              <input type="number" id="calcArea" min="0" max="20000" step="10" value="500" inputmode="numeric">
+              <span class="field-presets" id="calcPresets">
+                <button type="button" data-area="100">100</button>
+                <button type="button" data-area="500">500</button>
+                <button type="button" data-area="1000">1 000</button>
+                <button type="button" data-area="5000">5 000</button>
+                <button type="button" data-area="20000">20 000</button>
+              </span>
             </div>
-            <label class="field"><span>Плашка: значение</span><input data-model="hero.badgeValue"></label>
-            <label class="field field--wide"><span>Плашка: подпись</span><input data-model="hero.badgeText"></label>
+            <label class="field">
+              <span>Регион</span>
+              <select id="calcRegion"></select>
+            </label>
+            <label class="field">
+              <span>Тип объекта</span>
+              <select id="calcType"></select>
+            </label>
+            <label class="field">
+              <span>Накопитель (запас энергии)</span>
+              <select id="calcBattery"></select>
+            </label>
+            <p class="calc__hint">Считаем по средней инсоляции региона и тарифу для вашей категории. Площадь — свободная
+              кровля или участок без затенения. Максимум — 20 000 м².</p>
+          </div>
+          <div class="calc__result">
+            <div class="calc__result-head">Предварительный расчёт</div>
+            <div class="calc__row"><span>Мощность станции</span><b id="calcPower">—</b></div>
+            <div class="calc__row"><span>Годовая выработка</span><b id="calcGen">—</b></div>
+            <div class="calc__row"><span>Стоимость под ключ</span><b id="calcCost">—</b></div>
+            <div class="calc__row"><span>Экономия в год</span><b id="calcSave">—</b></div>
+            <div class="calc__row"><span>Снижение CO₂ в год</span><b id="calcCo2">—</b></div>
+            <div class="calc__row calc__row--accent"><span>Окупаемость</span><b id="calcPayback">—</b></div>
+            <div class="calc__chart">
+              <div class="calc__chart-label" id="calcChartLabel">Кумулятивный денежный поток, 15 лет</div>
+              <canvas id="calcChart" height="150" aria-label="График накопленного денежного потока"></canvas>
+              <p class="calc__chart-note" id="calcChartNote"></p>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="admin__panel" id="panel-stats">
-          <h4>Цифры на главной</h4>
-          <div id="admin-stats"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="stats">+ Добавить показатель</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-services">
-          <h4>Направления работы</h4>
-          <div id="admin-services"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="services">+ Добавить услугу</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-process">
-          <h4>Шаги работы</h4>
-          <div id="admin-process"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="process">+ Добавить шаг</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-projects">
-          <h4>Портфолио</h4>
-          <p class="admin__note">Проекты выводятся сеткой. Любая карточка на сайте открывается в окне с фотографией и описанием.</p>
-          <div id="admin-projects"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="projects">+ Добавить проект</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-news">
-          <h4>Лента новостей</h4>
-          <div id="admin-news"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="news">+ Добавить новость</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-testimonials">
-          <h4>Отзывы заказчиков</h4>
-          <div id="admin-testimonials"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="testimonials">+ Добавить отзыв</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-faq">
-          <h4>Частые вопросы</h4>
-          <div id="admin-faq"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="faq">+ Добавить вопрос</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-calc">
-          <h4>Общие коэффициенты</h4>
-          <div class="admin-grid">
-            <label class="field"><span>Ватт на м² площади</span><input data-model="calc.wattsPerSqm" data-number type="number" step="1" min="0"></label>
-            <label class="field"><span>Стоимость накопителя, ₽ / кВт·ч</span><input data-model="calc.batteryCostPerKwh" data-number type="number" step="1000" min="0"></label>
-          </div>
-          <h4>Регионы</h4>
-          <div id="admin-calc-regions"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="calc.regions">+ Регион</button></div>
-          <h4>Типы объектов</h4>
-          <div id="admin-calc-types"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="calc.types">+ Тип объекта</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-leads">
-          <h4>Заявки с сайта</h4>
-          <div id="admin-leads"></div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" id="leadsClear">Очистить заявки</button></div>
-        </div>
-
-        <div class="admin__panel" id="panel-contacts">
-          <h4>Контактные данные</h4>
-          <div class="admin-grid">
-            <label class="field"><span>Телефон</span><input data-model="contacts.phone"></label>
-            <label class="field"><span>Почта</span><input data-model="contacts.email"></label>
-            <label class="field"><span>Сайт</span><input data-model="contacts.site"></label>
-            <label class="field"><span>Адрес</span><input data-model="contacts.address"></label>
-            <label class="field field--wide"><span>Режим работы</span><input data-model="contacts.hours"></label>
+    <section class="section section--flush" id="about">
+      <div class="wrap">
+        <div class="why reveal">
+          <div class="why__grid">
+            <div>
+              <p class="eyebrow eyebrow--light">Почему ВОЛЬТА</p>
+              <h2>Инженерия,<br>а не обещания</h2>
+              <p class="why__lead">С 2009 года мы построили 148 объектов в 17 регионах. Ни один не ушёл на гарантийное
+                обслуживание к конкурентам.</p>
+              <figure class="why__quote">
+                <blockquote>«Мы не продаём оборудование. Мы отвечаем за киловатт-часы, которые вы получаете следующие
+                  двадцать пять лет».</blockquote>
+                <figcaption class="why__sign">
+                  <img class="why__avatar why__avatar--photo" src="images/people/mikhail.jpg" alt="Михаил Ковалёв"
+                    width="38" height="38" loading="lazy">
+                  <span><b>Михаил Ковалёв</b><span>основатель, главный инженер</span></span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="why__list" id="whyList"></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="admin__panel" id="panel-settings">
-          <h4>Смена пароля</h4>
-          <div class="admin-grid">
-            <label class="field"><span>Текущий пароль</span><input type="password" id="pwdOld" autocomplete="off"></label>
-            <label class="field"><span>Новый пароль</span><input type="password" id="pwdNew" autocomplete="new-password"></label>
+    <section class="section section--flush" id="projects">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Портфолио</p>
+            <h2 class="section__title">Объекты, которые уже работают</h2>
           </div>
-          <div class="admin__actions"><button class="btn btn--ghost btn--sm" id="pwdSave">Изменить пароль</button></div>
-          <h4>Данные сайта</h4>
-          <p class="admin__note">Контент хранится в этом браузере. Для переноса на другой компьютер используйте экспорт и импорт JSON.</p>
-          <div class="admin__actions">
-            <button class="btn btn--ghost btn--sm" id="exportBtn">Скачать JSON</button>
-            <button class="btn btn--ghost btn--sm" id="importBtn">Загрузить JSON</button>
-            <input type="file" id="importFile" accept="application/json" hidden>
-            <button class="btn btn--ghost btn--sm" id="resetBtn">Сбросить всё</button>
+          <p class="section__note">Нажмите на карточку, чтобы посмотреть детали объекта.</p>
+        </div>
+        <div class="projects" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--flush" id="news">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Новости</p>
+            <h2 class="section__title">Что происходит сейчас</h2>
           </div>
         </div>
+        <div class="news" id="newsGrid"></div>
+      </div>
+    </section>
 
+    <section class="section section--flush">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow">Отзывы</p>
+            <h2 class="section__title">Что говорят заказчики</h2>
+          </div>
+        </div>
+        <div class="testimonials" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="wrap">
+        <div class="section__head section__head--center reveal">
+          <div>
+            <p class="eyebrow">Вопросы</p>
+            <h2 class="section__title">Что обычно спрашивают</h2>
+          </div>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="wrap">
+        <div class="cta-banner reveal">
+          <div>
+            <h2 class="cta-banner__title">Готовы обсудить ваш проект?</h2>
+            <p class="cta-banner__text">Выезд инженера и предварительный расчёт — бесплатно. Оставьте заявку, и мы
+              свяжемся в течение одного рабочего дня.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="#contacts" class="btn btn--lime btn--xl">Оставить заявку</a>
+            <a href="#calculator" class="btn btn--ghost-light btn--sm">Или посчитать самому</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--flush" id="contacts">
+      <div class="wrap contacts reveal">
+        <div>
+          <p class="eyebrow">Контакты</p>
+          <h2 class="section__title section__title--narrow">Начнём с расчёта</h2>
+          <div class="contact-list">
+            <div class="contact-row"><span>Телефон</span><a id="contactPhone" href="tel:+78172504590"
+                data-bind="contacts.phone" data-copy>+7 8172 50-45-90</a></div>
+            <div class="contact-row"><span>Почта</span><a id="contactEmail" href="mailto:hello@volta35.ru"
+                data-bind="contacts.email" data-copy>hello@volta35.ru</a></div>
+            <div class="contact-row"><span>Сайт</span><a id="contactSite" href="https://funzzik.github.io/Volta35/"
+                data-bind="contacts.site" target="_blank" rel="noopener">volta35.ru</a></div>
+            <div class="contact-row"><span>Офис</span><strong data-bind="contacts.address">Вологда, ул. Мира, 34, офис
+                12</strong></div>
+            <div class="contact-row"><span>Режим работы</span><strong data-bind="contacts.hours">Пн–Пт, 9:00–19:00 ·
+                диспетчерская 24/7</strong></div>
+          </div>
+        </div>
+        <form class="form" id="leadForm" novalidate>
+          <h3>Заявка на расчёт</h3>
+          <label class="field">
+            <span>Как к вам обращаться</span>
+            <input type="text" name="name" placeholder="Имя и компания" autocomplete="name" required>
+          </label>
+          <div class="field">
+            <span>Способ связи</span>
+            <div class="contact-method" id="leadMethod">
+              <label class="contact-method__option">
+                <input type="radio" name="method" value="phone" checked>
+                <span>Телефон</span>
+              </label>
+              <label class="contact-method__option">
+                <input type="radio" name="method" value="email">
+                <span>E-mail</span>
+              </label>
+            </div>
+          </div>
+          <div class="field" id="leadContactField">
+            <label for="leadContact" id="leadContactLabel">Телефон</label>
+            <div class="field-contact">
+              <select name="country" id="leadCountry" aria-label="Страна для телефона">
+                <option value="RU" selected>RU +7</option>
+                <option value="BY">BY +375</option>
+                <option value="KZ">KZ +7</option>
+                <option value="AM">AM +374</option>
+                <option value="KG">KG +996</option>
+                <option value="UZ">UZ +998</option>
+              </select>
+              <input type="tel" name="contact" id="leadContact" autocomplete="tel" inputmode="tel" maxlength="24"
+                required>
+            </div>
+          </div>
+          <label class="field">
+            <span>Задача</span>
+            <textarea name="message" placeholder="Например: СЭС 5 МВт для завода в Тульской области"></textarea>
+          </label>
+          <label class="consent" id="leadConsentField">
+            <input type="checkbox" name="consent" required>
+            <span class="consent__text">Я согласен с <a href="privacy.html" target="_blank" rel="noopener">политикой
+                конфиденциальности</a> и <a href="privacy.html#data" target="_blank" rel="noopener">обработкой
+                персональных данных</a>.</span>
+          </label>
+          <button type="submit" class="btn btn--lime">Отправить заявку</button>
+          <p class="form__note">Ответим в течение одного рабочего дня. Без рассылок.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img class="logo__mark logo__mark--footer" src="./images/logo/bolt.PNG" alt="" width="34" height="34">
+            <strong>ВОЛЬТА</strong>
+          </div>
+          <p class="footer__about">Энергетическая компания полного цикла. Генерация, сети, накопители, сервис.</p>
+        </div>
+        <div>
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#process">Процесс</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#news">Новости</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#services">Солнечная генерация</a></li>
+            <li><a href="#services">Подстанции и сети</a></li>
+            <li><a href="#services">Накопители энергии</a></li>
+            <li><a href="#services">Сервис и мониторинг</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Связь</h4>
+          <ul>
+            <li><a id="footerPhone" href="tel:+78172504590" data-bind="contacts.phone" data-copy>+7 8172 50-45-90</a>
+            </li>
+            <li><a id="footerEmail" href="mailto:hello@volta35.ru" data-bind="contacts.email"
+                data-copy>hello@volta35.ru</a></li>
+            <li><a id="footerSite" href="https://funzzik.github.io/Volta35/" data-bind="contacts.site" target="_blank"
+                rel="noopener">volta35.ru</a></li>
+            <li data-bind="contacts.address">Вологда, ул. Мира, 34, офис 12</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 ВОЛЬТА. Все права защищены.</span>
+        <span><a href="privacy.html">Политика конфиденциальности</a> · Вологда · Екатеринбург · Новосибирск</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal__box">
+      <button class="modal__close" id="projectClose" aria-label="Закрыть">×</button>
+      <div class="modal__media"><img id="projectImage" src="" alt=""></div>
+      <div class="modal__body">
+        <span class="project__power" id="projectPower"></span>
+        <h2 id="projectModalTitle"></h2>
+        <p class="modal__place" id="projectPlace"></p>
+        <p class="modal__text" id="projectText"></p>
+        <a href="#contacts" class="btn btn--lime" id="projectCta">Обсудить похожий проект</a>
       </div>
     </div>
   </div>
-</div>
 
-<input type="file" id="imagePicker" accept="image/*" hidden>
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <form class="gate__box" id="gateForm">
+      <h3 id="gateTitle">Служебный доступ</h3>
+      <p>Введите пароль администратора</p>
+      <label class="field">
+        <input type="password" id="gatePass" autocomplete="off" placeholder="••••••••" required>
+      </label>
+      <div class="gate__error" id="gateError" role="alert"></div>
+      <div class="gate__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="gateCancel">Отмена</button>
+        <button type="submit" class="btn btn--sm">Войти</button>
+      </div>
+    </form>
+  </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin__window">
+      <aside class="admin__side">
+        <div class="admin__brand">ВОЛЬТА<small>АДМИН-ПАНЕЛЬ</small></div>
+        <button class="admin__tab is-active" data-panel="panel-home">Главная</button>
+        <button class="admin__tab" data-panel="panel-stats">Показатели</button>
+        <button class="admin__tab" data-panel="panel-services">Услуги</button>
+        <button class="admin__tab" data-panel="panel-process">Процесс</button>
+        <button class="admin__tab" data-panel="panel-projects">Проекты</button>
+        <button class="admin__tab" data-panel="panel-news">Новости</button>
+        <button class="admin__tab" data-panel="panel-testimonials">Отзывы</button>
+        <button class="admin__tab" data-panel="panel-faq">FAQ</button>
+        <button class="admin__tab" data-panel="panel-calc">Калькулятор</button>
+        <button class="admin__tab" data-panel="panel-leads">Заявки <span class="admin__badge"
+            id="leadsBadge"></span></button>
+        <button class="admin__tab" data-panel="panel-contacts">Контакты</button>
+        <button class="admin__tab" data-panel="panel-settings">Настройки</button>
+      </aside>
+      <div class="admin__main">
+        <div class="admin__top">
+          <span class="admin__title" id="adminTitle">Главная</span>
+          <span class="admin__saved" id="adminSaved"></span>
+          <button class="btn btn--lime btn--sm" id="saveBtn">Сохранить</button>
+          <button class="btn btn--ghost btn--sm" id="closeBtn">Закрыть</button>
+        </div>
+        <div class="admin__body">
+
+          <div class="admin__panel is-active" id="panel-home">
+            <h4>Первый экран</h4>
+            <div class="admin-grid">
+              <label class="field"><span>Надзаголовок</span><input data-model="hero.kicker"></label>
+              <label class="field"><span>Заголовок (можно HTML)</span><input data-model="hero.title"></label>
+              <label class="field field--wide"><span>Описание</span><textarea data-model="hero.text"
+                  rows="3"></textarea></label>
+              <label class="field"><span>Кнопка №1</span><input data-model="hero.primary"></label>
+              <label class="field"><span>Кнопка №2</span><input data-model="hero.secondary"></label>
+              <div class="field field--wide">
+                <span>Изображение</span>
+                <div class="field-image">
+                  <input data-model="hero.image" data-image placeholder="images/hero/hero.PNG">
+                  <img class="field-image__preview" alt="" aria-hidden="true">
+                  <button type="button" class="field-image__upload" data-upload>Загрузить</button>
+                </div>
+              </div>
+              <label class="field"><span>Плашка: значение</span><input data-model="hero.badgeValue"></label>
+              <label class="field field--wide"><span>Плашка: подпись</span><input data-model="hero.badgeText"></label>
+            </div>
+          </div>
+
+          <div class="admin__panel" id="panel-stats">
+            <h4>Цифры на главной</h4>
+            <div id="admin-stats"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="stats">+ Добавить
+                показатель</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-services">
+            <h4>Направления работы</h4>
+            <div id="admin-services"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="services">+ Добавить
+                услугу</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-process">
+            <h4>Шаги работы</h4>
+            <div id="admin-process"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="process">+ Добавить
+                шаг</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-projects">
+            <h4>Портфолио</h4>
+            <p class="admin__note">Проекты выводятся сеткой. Любая карточка на сайте открывается в окне с фотографией и
+              описанием.</p>
+            <div id="admin-projects"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="projects">+ Добавить
+                проект</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-news">
+            <h4>Лента новостей</h4>
+            <div id="admin-news"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="news">+ Добавить
+                новость</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-testimonials">
+            <h4>Отзывы заказчиков</h4>
+            <div id="admin-testimonials"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="testimonials">+ Добавить
+                отзыв</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-faq">
+            <h4>Частые вопросы</h4>
+            <div id="admin-faq"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="faq">+ Добавить вопрос</button>
+            </div>
+          </div>
+
+          <div class="admin__panel" id="panel-calc">
+            <h4>Общие коэффициенты</h4>
+            <div class="admin-grid">
+              <label class="field"><span>Ватт на м² площади</span><input data-model="calc.wattsPerSqm" data-number
+                  type="number" step="1" min="0"></label>
+              <label class="field"><span>Стоимость накопителя, ₽ / кВт·ч</span><input
+                  data-model="calc.batteryCostPerKwh" data-number type="number" step="1000" min="0"></label>
+            </div>
+            <h4>Регионы</h4>
+            <div id="admin-calc-regions"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="calc.regions">+ Регион</button>
+            </div>
+            <h4>Типы объектов</h4>
+            <div id="admin-calc-types"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" data-add="calc.types">+ Тип
+                объекта</button></div>
+          </div>
+
+          <div class="admin__panel" id="panel-leads">
+            <h4>Заявки с сайта</h4>
+            <div id="admin-leads"></div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" id="leadsClear">Очистить заявки</button>
+            </div>
+          </div>
+
+          <div class="admin__panel" id="panel-contacts">
+            <h4>Контактные данные</h4>
+            <div class="admin-grid">
+              <label class="field"><span>Телефон</span><input data-model="contacts.phone"></label>
+              <label class="field"><span>Почта</span><input data-model="contacts.email"></label>
+              <label class="field"><span>Сайт</span><input data-model="contacts.site"></label>
+              <label class="field"><span>Адрес</span><input data-model="contacts.address"></label>
+              <label class="field field--wide"><span>Режим работы</span><input data-model="contacts.hours"></label>
+            </div>
+          </div>
+
+          <div class="admin__panel" id="panel-settings">
+            <h4>Смена пароля</h4>
+            <div class="admin-grid">
+              <label class="field"><span>Текущий пароль</span><input type="password" id="pwdOld"
+                  autocomplete="off"></label>
+              <label class="field"><span>Новый пароль</span><input type="password" id="pwdNew"
+                  autocomplete="new-password"></label>
+            </div>
+            <div class="admin__actions"><button class="btn btn--ghost btn--sm" id="pwdSave">Изменить пароль</button>
+            </div>
+            <h4>Данные сайта</h4>
+            <p class="admin__note">Контент хранится в этом браузере. Для переноса на другой компьютер используйте
+              экспорт и импорт JSON.</p>
+            <div class="admin__actions">
+              <button class="btn btn--ghost btn--sm" id="exportBtn">Скачать JSON</button>
+              <button class="btn btn--ghost btn--sm" id="importBtn">Загрузить JSON</button>
+              <input type="file" id="importFile" accept="application/json" hidden>
+              <button class="btn btn--ghost btn--sm" id="resetBtn">Сбросить всё</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="imagePicker" accept="image/*" hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
+
 </html>

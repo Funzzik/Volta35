@@ -98,7 +98,7 @@
       },
       {
         image: 'images/news/team.jpg',
-        date: '5 сентебря 2026',
+        date: '5 сентября 2026',
         title: 'Партнёрство с ИРЭ РАН',
         text: 'Открыли совместную лабораторию по системам накопления энергии для промышленных объектов.'
       }
@@ -173,7 +173,7 @@
     contacts: {
       phone: '+7 8172 50-45-90',
       email: 'hello@volta35.ru',
-      site: 'volta35.ru',
+      site: 'https://funzzik.github.io/Volta35/',
       address: 'Вологда, ул. Мира, 34, офис 12',
       hours: 'Пн–Пт, 9:00–19:00 · диспетчерская 24/7'
     }
@@ -1432,41 +1432,211 @@
     }
   });
 
+  /* ===== Форма заявки: телефон / e-mail ===== */
+
+  // Страны для телефона. mask: «#» — цифра номера. code — код страны без «+».
+  // alt — цифра, с которой номер можно начать вместо «+7» (российское «8»).
+  const PHONE_COUNTRIES = {
+    RU: { name: 'Россия', code: '7', alt: '8', mask: '(###) ###-##-##' },
+    KZ: { name: 'Казахстан', code: '7', alt: '8', mask: '(###) ###-##-##' },
+    BY: { name: 'Беларусь', code: '375', mask: '(##) ###-##-##' },
+    AM: { name: 'Армения', code: '374', mask: '(##) ###-###' },
+    KG: { name: 'Кыргызстан', code: '996', mask: '(###) ###-###' },
+    UZ: { name: 'Узбекистан', code: '998', mask: '(##) ###-##-##' }
+  };
+
   const leadContactInput = $('#leadContact');
   const leadCountrySelect = $('#leadCountry');
+  const leadMethodRadios = $$('input[name="method"]');
+  const leadContactLabel = $('#leadContactLabel');
+  const leadContactField = $('#leadContactField');
 
-  const leadCountryMax = () => {
-    const option = leadCountrySelect && leadCountrySelect.selectedOptions[0];
-    return Number(option && option.dataset.max) || 15;
+  // Что сейчас введено в телефон: префикс («+7», «8», «+375») и цифры самого номера
+  let phoneState = { prefix: '+7', national: '' };
+
+  const getMethod = () => {
+    const checked = leadMethodRadios.find((radio) => radio.checked);
+    return checked ? checked.value : 'phone';
   };
 
-  const limitPhoneDigits = () => {
-    if (!leadContactInput || leadContactInput.value.includes('@')) return;
-    const max = leadCountryMax();
-    let digits = 0;
-    let result = '';
-    for (const char of leadContactInput.value) {
-      if (/\d/.test(char)) {
-        if (digits >= max) continue;
-        digits += 1;
+  const getCountry = () => PHONE_COUNTRIES[leadCountrySelect.value] || PHONE_COUNTRIES.RU;
+
+  const nationalLength = (country) => (country.mask.match(/#/g) || []).length;
+
+  const isEmailValue = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
+
+  const formatPhone = (state, country) => {
+    if (!state.national) return state.prefix;
+    let out = '';
+    let index = 0;
+    for (const char of country.mask) {
+      if (char === '#') {
+        if (index >= state.national.length) break;
+        out += state.national[index++];
+      } else if (index < state.national.length) {
+        out += char;
       }
-      result += char;
     }
-    if (result !== leadContactInput.value) leadContactInput.value = result;
+    return state.prefix + ' ' + out;
   };
 
-  const syncLeadCountry = () => {
+  // Разбирает текст из поля. Возвращает новое состояние
+  // или null, если ввод недопустим и его нужно откатить.
+  const parsePhone = (raw, country, { isDelete = false, isPaste = false } = {}) => {
+    const max = nationalLength(country);
+    const digits = raw.replace(/\D/g, '');
+    const hasPlus = raw.includes('+');
+    const plusCode = '+' + country.code;
+
+    const cut = (prefix, national) => {
+      // Вставили номер целиком вместе с кодом — убираем лишний код в начале.
+      // При обычном наборе цифры не трогаем, иначе номер вроде 8-800 «поедет».
+      if (isPaste && national.length > max) {
+        const extra = [country.code, country.alt].filter(Boolean).find((item) => national.startsWith(item));
+        if (extra) national = national.slice(extra.length);
+      }
+      return { prefix, national: national.slice(0, max) };
+    };
+
+    // Что-то набрали левее «+» — это ломает код страны, откатываем
+    if (hasPlus && raw.trim()[0] !== '+') return null;
+
+    if (!digits) {
+      // Страны с «8»: поле можно очистить полностью и начать заново.
+      // Остальные страны: код удалить нельзя.
+      return country.alt ? { prefix: plusCode, national: '', empty: true } : { prefix: plusCode, national: '' };
+    }
+
+    if (country.alt && !hasPlus && digits.startsWith(country.alt)) {
+      return cut(country.alt, digits.slice(country.alt.length));
+    }
+
+    if (digits.startsWith(country.code)) {
+      return cut(plusCode, digits.slice(country.code.length));
+    }
+
+    // Цифры не начинаются с кода страны
+    if (country.alt) {
+      // Начать с чужой цифры нельзя; исключение — вставка номера без кода
+      return digits.length >= max ? cut(plusCode, digits) : null;
+    }
+    if (hasPlus || isDelete) return null; // трогают сам код — откатываем
+    return cut(plusCode, digits);
+  };
+
+  const caretAfterDigits = (text, count) => {
+    if (count <= 0) return 0;
+    let seen = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (/\d/.test(text[i]) && ++seen === count) return i + 1;
+    }
+    return text.length;
+  };
+
+  const renderPhone = (caretDigits) => {
+    const text = phoneState.empty ? '' : formatPhone(phoneState, getCountry());
+    leadContactInput.value = text;
+    if (caretDigits == null) return;
+    const pos = caretAfterDigits(text, caretDigits);
+    try {
+      leadContactInput.setSelectionRange(pos, pos);
+    } catch (error) { /* поле без выделения — ничего страшного */ }
+  };
+
+  const resetPhone = () => {
+    phoneState = { prefix: '+' + getCountry().code, national: '' };
+  };
+
+  let phoneCountryCode = '7';
+
+  const applyPhoneMode = (keepDigits = true) => {
     if (!leadContactInput || !leadCountrySelect) return;
-    const option = leadCountrySelect.selectedOptions[0];
-    leadContactInput.placeholder = (option && option.dataset.placeholder) || '+7 (900) 000-00-00';
-    limitPhoneDigits();
+    const country = getCountry();
+    // Номер другой страны не подходит — переносим цифры только при том же коде (RU ↔ KZ)
+    if (country.code !== phoneCountryCode) keepDigits = false;
+    phoneCountryCode = country.code;
+    leadCountrySelect.hidden = false;
+    leadContactInput.type = 'tel';
+    leadContactInput.inputMode = 'tel';
+    leadContactInput.maxLength = 24;
+    leadContactInput.placeholder = country.mask.replace(/#/g, '0');
+    if (leadContactLabel) leadContactLabel.textContent = 'Телефон';
+
+    const kept = keepDigits ? phoneState.national.slice(0, nationalLength(country)) : '';
+    const keepsTrunk = country.alt && phoneState.prefix === country.alt;
+    phoneState = { prefix: keepsTrunk ? country.alt : '+' + country.code, national: kept };
+    renderPhone();
   };
 
-  if (leadContactInput) leadContactInput.addEventListener('input', limitPhoneDigits);
-  if (leadCountrySelect) {
-    leadCountrySelect.addEventListener('change', syncLeadCountry);
-    syncLeadCountry();
+  const applyEmailMode = () => {
+    if (!leadContactInput || !leadCountrySelect) return;
+    leadCountrySelect.hidden = true;
+    leadContactInput.type = 'email';
+    leadContactInput.inputMode = 'email';
+    leadContactInput.maxLength = 80;
+    leadContactInput.placeholder = 'email@gmail.com';
+    if (leadContactLabel) leadContactLabel.textContent = 'E-mail';
+    leadContactInput.value = '';
+  };
+
+  const syncMethod = (keepDigits = true) => {
+    if (getMethod() === 'email') applyEmailMode();
+    else applyPhoneMode(keepDigits);
+    if (leadContactField) leadContactField.dataset.method = getMethod();
+  };
+
+  if (leadContactInput) {
+    leadContactInput.addEventListener('input', (event) => {
+      if (getMethod() === 'email') {
+        // В режиме e-mail оставляем только допустимые символы
+        leadContactInput.value = leadContactInput.value.replace(/[^a-zA-Z0-9@._+\-]/g, '');
+        return;
+      }
+
+      const raw = leadContactInput.value;
+      const caret = leadContactInput.selectionStart;
+      const atEnd = caret === raw.length;
+      const digitsBeforeCaret = raw.slice(0, caret).replace(/\D/g, '').length;
+      const type = String(event.inputType || '');
+      const isDelete = type.startsWith('delete');
+      const isPaste = type === 'insertFromPaste' || type === 'insertFromDrop';
+
+      const next = parsePhone(raw, getCountry(), { isDelete, isPaste });
+      if (next) phoneState = next;
+      renderPhone(next && !atEnd ? digitsBeforeCaret : phoneState.national.length + phoneState.prefix.replace(/\D/g, '').length);
+    });
+
+    leadContactInput.addEventListener('focus', () => {
+      if (getMethod() !== 'phone' || leadContactInput.value) return;
+      phoneState = { prefix: '+' + getCountry().code, national: '' };
+      renderPhone();
+    });
   }
+
+  if (leadCountrySelect) {
+    leadCountrySelect.addEventListener('change', () => {
+      if (getMethod() === 'phone') applyPhoneMode();
+    });
+  }
+
+  leadMethodRadios.forEach((radio) => {
+    radio.addEventListener('change', () => syncMethod());
+  });
+
+  syncMethod();
+
+  /* ===== Отправка заявки ===== */
+
+  const clearFieldError = (target) => {
+    const box = target.closest('.field, .consent');
+    if (!box || !box.classList.contains('has-error')) return;
+    box.classList.remove('has-error');
+    const error = box.classList.contains('consent') ? box.nextElementSibling : box.querySelector('.field-error');
+    if (error && error.classList.contains('field-error')) error.remove();
+  };
+
+  $('#leadForm').addEventListener('input', (event) => clearFieldError(event.target));
+  $('#leadForm').addEventListener('change', (event) => clearFieldError(event.target));
 
   $('#leadForm').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -1480,17 +1650,16 @@
     const consentField = $('#leadConsentField');
     const name = nameInput.value.trim();
     const contact = contactInput.value.trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    const phoneDigits = contact.replace(/\D/g, '');
-    const isPhone = phoneDigits.length >= 9 && phoneDigits.length <= 15;
+    const method = getMethod();
     let hasError = false;
 
     const fail = (input, message) => {
-      input.closest('.field').classList.add('has-error');
+      const field = input.closest('.field');
+      field.classList.add('has-error');
       const error = document.createElement('div');
       error.className = 'field-error';
       error.textContent = message;
-      input.closest('.field').appendChild(error);
+      field.appendChild(error);
       hasError = true;
     };
 
@@ -1505,7 +1674,13 @@
     };
 
     if (name.length < 2) fail(nameInput, 'Укажите имя — хотя бы два символа');
-    if (!isEmail && !isPhone) fail(contactInput, 'Укажите корректный телефон');
+
+    if (method === 'email') {
+      if (!isEmailValue(contact)) fail(contactInput, 'Укажите корректный e-mail');
+    } else if (phoneState.national.length !== nationalLength(getCountry())) {
+      fail(contactInput, 'Введите номер полностью');
+    }
+
     if (!consentInput.checked) failConsent();
     if (hasError) {
       const first = form.querySelector('.has-error input, .has-error textarea');
@@ -1517,7 +1692,8 @@
     leads.unshift({
       name,
       contact,
-      country: (leadCountrySelect && leadCountrySelect.selectedOptions[0] && leadCountrySelect.selectedOptions[0].dataset.name) || '',
+      method,
+      country: method === 'phone' ? getCountry().name : '',
       message: form.elements.message.value.trim(),
       date: new Date().toISOString()
     });
@@ -1532,13 +1708,16 @@
       submit.textContent = 'Отправлено';
       toast('Спасибо, ' + name + '! Заявка отправлена.');
       form.reset();
-      syncLeadCountry();
+      phoneState = { prefix: '+7', national: '' };
+      syncMethod(false);
       setTimeout(() => {
         submit.textContent = original;
         submit.disabled = false;
       }, 1800);
     }, 600);
   });
+
+  /* ===== Reveal / nav / misc ===== */
 
   const revealObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {

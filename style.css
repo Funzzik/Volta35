@@ -1418,6 +1418,7 @@ p {
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: clamp(24px, 3vw, 36px);
   border-radius: 24px;
@@ -1470,48 +1471,6 @@ p {
 .field.has-error textarea {
   border-color: var(--danger);
   background: #FFF6F5;
-}
-
-.field-contact {
-  display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
-  gap: 8px;
-}
-
-.field-contact input {
-  min-width: 0;
-}
-
-.field-contact select {
-  width: 100%;
-  padding: 12px 28px 12px 10px;
-  font: inherit;
-  font-size: 13px;
-  color: inherit;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
-    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
-  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  cursor: pointer;
-  appearance: none;
-  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-
-.field-contact select:focus {
-  outline: none;
-  background-color: var(--card);
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--lime-soft);
-}
-
-.field.has-error .field-contact select {
-  border-color: var(--danger);
-  background-color: #FFF6F5;
 }
 
 .consent {
@@ -1608,7 +1567,7 @@ p {
   color: var(--muted);
 }
 
-.legal p + p {
+.legal p+p {
   margin-top: 10px;
 }
 
@@ -1782,15 +1741,19 @@ p {
 }
 
 .modal__body {
+  min-width: 0;
   padding: clamp(24px, 4vw, 40px);
   display: flex;
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
+  overflow-wrap: break-word;
 }
 
 .modal__body h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .modal__place {
@@ -1806,8 +1769,16 @@ p {
   margin-bottom: 8px;
 }
 
+.modal__body .project__power {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
 .modal__body .btn {
   align-self: flex-start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
 }
 
 .modal__close {
@@ -2407,7 +2378,7 @@ p {
   }
 
   .modal__box {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-height: 92vh;
     overflow-y: auto;
   }
@@ -2467,10 +2438,6 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .field-contact {
-    grid-template-columns: 1fr;
-  }
-
   .process {
     grid-template-columns: 1fr;
   }
@@ -2480,6 +2447,7 @@ p {
   }
 
   .modal__box {
+    align-content: start;
     border-radius: 0;
     height: 100%;
     max-height: none;
@@ -2571,5 +2539,105 @@ p {
   .calc__row b,
   .calc__row--accent b {
     color: #000;
+  }
+}
+
+/* ===== Способ связи ===== */
+
+.contact-method {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper-2);
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.contact-method__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.contact-method__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-method__option span {
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background .2s ease, color .2s ease;
+}
+
+.contact-method__option input:checked+span {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.contact-method__option input:focus-visible+span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Телефон: код страны слева, поле ввода рядом */
+
+.field-contact {
+  display: flex;
+  gap: 8px;
+}
+
+.field-contact select {
+  flex: 0 0 auto;
+  width: 112px;
+  padding: 12px 28px 12px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: inherit;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.field-contact select:focus {
+  outline: none;
+  background-color: var(--card);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--lime-soft);
+}
+
+.field-contact select[hidden] {
+  display: none;
+}
+
+.field-contact input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field.has-error .field-contact select {
+  border-color: var(--danger);
+  background-color: #FFF6F5;
+}
+
+@media (max-width: 560px) {
+  .field-contact select {
+    width: 120px;
+    font-size: 16px;
+    /* меньше 16px — iOS зумит страницу при фокусе */
   }
 }
